@@ -60,7 +60,6 @@ window.addEventListener("load", () => {
 
     emailjs
       .send("service_fv94rge", "template_wxj3wv8", {
-        // send multiple names so template always matches
         name: name,
         email: email,
         from_name: name,
@@ -80,5 +79,28 @@ window.addEventListener("load", () => {
           "Message failed ❌ (" + (err?.text || "Check EmailJS IDs / template") + ")";
         statusMsg.style.color = "#b91c1c";
       });
+  });
+});
+
+// =========================================
+// 4) MOBILE HAMBURGER (SANDWICH) MENU
+// =========================================
+document.addEventListener("DOMContentLoaded", () => {
+  const hamburgerBtn = document.getElementById("hamburgerBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+
+  if (!hamburgerBtn || !mobileMenu) return;
+
+  hamburgerBtn.addEventListener("click", () => {
+    hamburgerBtn.classList.toggle("active");
+    mobileMenu.classList.toggle("show");
+  });
+
+  // Close menu when a link is clicked (mobile UX)
+  mobileMenu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      hamburgerBtn.classList.remove("active");
+      mobileMenu.classList.remove("show");
+    });
   });
 });
