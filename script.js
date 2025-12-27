@@ -81,26 +81,3 @@ window.addEventListener("load", () => {
       });
   });
 });
-
-// =========================================
-// 4) MOBILE HAMBURGER (SANDWICH) MENU
-// =========================================
-document.addEventListener("DOMContentLoaded", () => {
-  const hamburgerBtn = document.getElementById("hamburgerBtn");
-  const mobileMenu = document.getElementById("mobileMenu");
-
-  if (!hamburgerBtn || !mobileMenu) return;
-
-  hamburgerBtn.addEventListener("click", () => {
-    hamburgerBtn.classList.toggle("active");
-    mobileMenu.classList.toggle("show");
-  });
-
-  // Close menu when a link is clicked (mobile UX)
-  mobileMenu.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      hamburgerBtn.classList.remove("active");
-      mobileMenu.classList.remove("show");
-    });
-  });
-});
